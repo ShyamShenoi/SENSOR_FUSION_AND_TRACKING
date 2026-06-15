@@ -1,0 +1,49 @@
+# ── Dataset files (Waymo TFRecords — never commit these) ──────────────────────
+dataset/
+*.tfrecord
+
+# ── Model weights ─────────────────────────────────────────────────────────────
+*.pth
+*.pt
+*.onnx
+tools/objdet_models/*/pretrained/
+
+# ── Cached intermediate results ───────────────────────────────────────────────
+results/
+*.pkl
+*.npy
+
+# ── Python cache ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+
+# ── Build artefacts ───────────────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ── Personal / learning documents ─────────────────────────────────────────────
+BEGINNERS_GUIDE_AND_WALKTHROUGH.html
+writeup.md
+claude_resume.txt
+
+# ── Generated plots ───────────────────────────────────────────────────────────
+detection_performance.png
+tracking*.png

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "sensor-fusion-tracking"
+version = "1.0.0"
+description = "3-D Multi-Object Tracking with LiDAR-Camera Sensor Fusion on Waymo Open Dataset"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+dependencies = [
+    "numpy>=1.21",
+    "opencv-python>=4.5",
+    "protobuf>=3.20,<4.0",
+    "easydict>=1.9",
+    "torch>=2.0,<3.0",
+    "Pillow>=9.0",
+    "matplotlib>=3.5",
+    "shapely>=2.0",
+    "tqdm>=4.62",
+    "open3d>=0.17",
+    "scipy>=1.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fusion*", "utils*", "tools*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "F401", "W291", "W293"]

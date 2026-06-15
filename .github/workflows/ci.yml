@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff
+        run: ruff check fusion/ utils/ tools/ loop_over_dataset.py --ignore E501,F401,W291,W293,E402
+
+  import-check:
+    name: Import smoke-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install numpy scipy torch --index-url https://download.pytorch.org/whl/cpu
+          pip install shapely easydict matplotlib opencv-python Pillow
+
+      - name: Check module imports
+        run: |
+          python -c "
+          import sys, os
+          sys.path.insert(0, '.')
+          # Core fusion modules
+          import utils.params
+          import utils.helpers
+          from fusion.filter import Filter
+          from fusion.trackmanagement import Track, Trackmanagement
+          from fusion.association import Association
+          from fusion.measurements import Sensor, Measurement
+          # Algorithmic sanity checks
+          kf = Filter()
+          F  = kf.F()
+          Q  = kf.Q()
+          assert F.shape == (6, 6), 'F shape mismatch'
+          assert Q.shape == (6, 6), 'Q shape mismatch'
+          print('All imports and sanity checks passed.')
+          "
